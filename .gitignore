@@ -1,0 +1,29 @@
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# # Datasets
+# data/
+
+# Model artifacts
+artifacts/*
+!artifacts/config.json
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Environment variables and secrets
+.env
+
+# IDE
+.vscode/
