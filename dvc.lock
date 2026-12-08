@@ -1,0 +1,43 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: artifacts/config.json
+      hash: md5
+      md5: 739405e673e0051eca8baabec4fa61b7
+      size: 685
+    - path: data/raw/california_housing.csv
+      hash: md5
+      md5: fa9fe4cf24f70b69ac65fb33062ddf34
+      size: 1915795
+    - path: requirements.txt
+      hash: md5
+      md5: 370749d6bf9824d8bb25709fd2ebc4b9
+      size: 118
+    - path: src/evaluate.py
+      hash: md5
+      md5: 91032984391b1836a6133f38e3480bea
+      size: 542
+    - path: src/housing_features.py
+      hash: md5
+      md5: 390e6d543784d48e8dd4f750ada5d998
+      size: 1987
+    - path: src/model.py
+      hash: md5
+      md5: 4a183bbdc1586fe259f033c84b19d287
+      size: 1953
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 1ffe4d38386749427c670efda9113239
+      size: 1508
+    - path: src/train.py
+      hash: md5
+      md5: ccdcbeab0298bca146c3d06a468ee67d
+      size: 3824
+    outs:
+    - path: artifacts/retrained
+      hash: md5
+      md5: ad8c4cd63cc31e29db0801a59d55af6f.dir
+      size: 315334
+      nfiles: 4

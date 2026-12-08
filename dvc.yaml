@@ -1,0 +1,17 @@
+
+stages:
+  train:
+    cmd: python -m src.train
+
+    deps:
+      - data/raw/california_housing.csv
+      - src/train.py
+      - src/preprocessing.py
+      - src/housing_features.py
+      - src/model.py
+      - src/evaluate.py
+      - artifacts/config.json
+      - requirements.txt
+
+    outs:
+      - artifacts/retrained
