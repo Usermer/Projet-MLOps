@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 import tensorflow as tf
 import mlflow
-
+from src.data_validation import validate_data
+from src.model_validation import validate_model
 from pathlib import Path
 
 from src.preprocessing import (
@@ -115,10 +116,23 @@ def main():
 
     results = metrics(y_test, predictions)
 
+    
     print("Test metrics:", results)
 
     # MLflow: Log metrics
     mlflow.log_metrics(results)
+    accepted = validate_model(results)
+
+    mlflow.set_tag(
+        "model_validation",
+        "accepted" if accepted else "rejected"
+    )
+
+    if not accepted:
+
+        raise ValueError(
+            "Model does not meet quality requirements"
+        )
 
     # ==========================================
     # 9. Save artifacts

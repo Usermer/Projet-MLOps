@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
-
+from src.data_validation import validate_data
 from src.housing_features import HousingFeatureEngineer
 
 
@@ -13,10 +13,11 @@ SEED = 42
 DATA_PATH = "data/raw/california_housing.csv"
 TARGET = "MedHouseVal"
 
-
 def load_dataset(path=DATA_PATH):
 
     df = pd.read_csv(path)
+
+    validate_data(df)
 
     X = df.drop(columns=[TARGET])
     y = df[TARGET]

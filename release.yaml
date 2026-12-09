@@ -1,0 +1,15 @@
+release:
+  version: "1.0.0"
+
+application:
+  image: "meryeem1/housing-app:1.0"
+  port: 8010
+
+model:
+  name: "CaliforniaHousingMLP"
+  version: 5
+  uri: "models:/CaliforniaHousingMLP/5"
+
+configuration:
+  mlflow_tracking_uri: "http://host.docker.internal:5009"
+  environment: "development"
